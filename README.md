@@ -349,3 +349,10 @@ For questions and support:
 ---
 
 **Note**: This is a Proof of Concept (PoC) implementation. Production deployment requires additional security audits, compliance reviews, and infrastructure hardening.
+
+## Summary of the changes added in the assignment:
+- Defined new the route in the `market.routes.js` file.
+- Defined `getMarketController` controller for the route that returns tokensListed, totalVolume, totalTrades, generatedAt fields on successful response.
+   - Used Promise.all() to fetch data in parallel to ensure performance.
+- Updated the `docs/api/README.md` file to include the new endpoint details.
+- Tested and confirmed that endpoint returns the response in valid JSON by running `curl http://localhost:3001/api/market/summary | jq`.

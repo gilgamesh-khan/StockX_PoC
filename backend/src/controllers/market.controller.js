@@ -10,6 +10,24 @@ const getMarketData = async (req, res, next) => {
   }
 };
 
+const getMarketSummary = async (req, res, next) => {
+  try {
+    const [tokensListed, marketData] = await Promise.all([
+      tokenService.countTokens(),
+      marketService.getMarketData(),
+    ])
+    const { totalTrades, totalVolume } = marketData 
+    res.json({
+      tokensListed,
+      totalVolume,
+      totalTrades,
+      generatedAt: new Date().toISOString()
+    })
+  } catch (error) {
+    next(error)
+  }
+}
+
 const getTokens = async (req, res, next) => {
   try {
     const filters = {
@@ -73,4 +91,5 @@ module.exports = {
   getTokens,
   getTokenBySymbol,
   getPriceHistory,
+  getMarketSummary
 };

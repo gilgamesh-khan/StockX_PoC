@@ -56,6 +56,20 @@ Get market data for all tokens.
 
 Get list of available tokens.
 
+**GET** `/market/summary`
+
+Get summary of the market information including the tokensListed, totalTrades, totalVolume.
+
+**Response:**
+```json
+{
+  "tokensListed":247,
+  "totalVolume":"12400000",
+  "totalTrades":5432,
+  "generatedAt":"2026-05-26T15:10:04.055Z"
+}
+```
+
 ## Authentication
 
 Currently, authentication is handled via wallet signatures. Future versions will include JWT tokens.
